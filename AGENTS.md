@@ -1,0 +1,3 @@
+# Project conventions
+
+- Enrich live service rows with theme-specific presentation imagery from the local service catalog; this keeps sample pictures visible without changing the production schema.

@@ -25,8 +25,8 @@ const localServices: { category: string; icon: React.ReactNode; items: ServiceIt
     icon: <Palette size={20} />,
     items: [
       { title: "Graphic Design", desc: "Brand identity, posters, social media visuals", icon: <Palette size={16} />, image_wave: "/images/services/graphic-design-wave.jpg", image_roots: "/images/services/graphic-design-roots.jpg" },
-      { title: "Video Editing", desc: "Professional post-production and color grading", icon: <Film size={16} /> },
-      { title: "Cinematography", desc: "High-end shooting for commercials and events", icon: <Camera size={16} /> },
+      { title: "Video Editing", desc: "Professional post-production and color grading", icon: <Film size={16} />, image_wave: "/images/services/video-editing-wave.jpg", image_roots: "/images/services/video-editing-roots.jpg" },
+      { title: "Cinematography", desc: "High-end shooting for commercials and events", icon: <Camera size={16} />, image_wave: "/images/services/cinematography-wave.jpg", image_roots: "/images/services/cinematography-roots.jpg" },
     ],
   },
   {
@@ -42,8 +42,8 @@ const localServices: { category: string; icon: React.ReactNode; items: ServiceIt
     category: "Academic & Consultancy",
     icon: <GraduationCap size={20} />,
     items: [
-      { title: "School Projects", desc: "IT dissertations, research assistance, lab reports", icon: <GraduationCap size={16} /> },
-      { title: "Personal Projects", desc: "Custom builds, automation, personal websites", icon: <Monitor size={16} /> },
+      { title: "School Projects", desc: "IT dissertations, research assistance, lab reports", icon: <GraduationCap size={16} />, image_wave: "/images/services/school-projects-wave.jpg", image_roots: "/images/services/school-projects-roots.jpg" },
+      { title: "Personal Projects", desc: "Custom builds, automation, personal websites", icon: <Monitor size={16} />, image_wave: "/images/services/personal-projects-wave.jpg", image_roots: "/images/services/personal-projects-roots.jpg" },
     ],
   },
 ];
@@ -61,13 +61,19 @@ const buildServiceGroups = (remote: SupabaseService[]) => {
   const grouped = new Map<string, ServiceItem[]>();
   remote.forEach((s) => {
     const cat = s.category || "Other";
-    if (!grouped.has(cat)) grouped.set(cat, []);
-    grouped.get(cat)!.push({
+    const items = grouped.get(cat) || [];
+    const sample = localServices.flatMap((group) => group.items).find(
+      (item) => item.title.toLowerCase().trim() === s.tittle.toLowerCase().trim(),
+    ) || localServices.find((group) => group.category.toLowerCase() === cat.toLowerCase())?.items[0] || localServices[1].items[0];
+    items.push({
       title: s.tittle, // DB column has typo
       desc: s.description || "",
       icon: iconMap[cat.toLowerCase()] || <Monitor size={16} />,
       whatsapp_link: s.whatsapp_link,
+      image_wave: sample.image_wave,
+      image_roots: sample.image_roots,
     });
+    grouped.set(cat, items);
   });
 
   // If we got remote data, build groups from it
