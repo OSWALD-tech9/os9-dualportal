@@ -3,6 +3,7 @@ import { useTheme } from "@/contexts/ThemeContext";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 import { Button } from "@/components/ui/button";
 import logoAsset from "@/assets/os9hub-logo.jpg.asset.json";
+import { Credentials } from "@/components/Credentials";
 
 const sponsorLevels = [
   {
@@ -39,6 +40,7 @@ export const SponsorshipFooter = () => {
 
   return (
     <footer className="border-t border-border mt-16">
+      <Credentials />
       {/* Sponsorship Board */}
       <div className="py-12 bg-surface-elevated">
         <div className="container px-4">
