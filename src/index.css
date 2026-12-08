@@ -47,6 +47,8 @@
     --shadow-glow-lg: 0 0 60px hsl(186 100% 50% / 0.4), 0 0 120px hsl(260 100% 60% / 0.2);
     --font-display: 'Orbitron', monospace;
     --font-body: 'Space Grotesk', sans-serif;
+    --certificate-paper: 0 0% 100%;
+    --certificate-ink: 185 55% 18%;
 
     --sidebar-background: 0 0% 7%;
     --sidebar-foreground: 186 100% 90%;
@@ -116,6 +118,12 @@
 }
 
 @layer utilities {
+  .certificate-paper {
+    background-color: hsl(var(--certificate-paper));
+    color: hsl(var(--certificate-ink));
+    border-color: hsl(var(--certificate-ink));
+  }
+
   .text-glow {
     text-shadow: 0 0 10px hsl(var(--glow) / 0.6), 0 0 40px hsl(var(--glow) / 0.3);
   }

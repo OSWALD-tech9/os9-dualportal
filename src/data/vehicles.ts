@@ -1,3 +1,5 @@
+import mercedesRoots from "@/assets/mercedes-c-roots-clean.jpg.asset.json";
+
 export interface Vehicle {
   id: string;
   name: string;
@@ -52,8 +54,8 @@ export const vehicles: Vehicle[] = [
     desc: "Luxury sedan, leather interior, sunroof. Elegance meets engineering.",
     specs: { engine: "2.0L Turbo", seats: 5, transmission: "Automatic" },
     image_wave: "/images/vehicles/mercedes-c-wave.jpg",
-    image_roots: "/images/vehicles/mercedes-c-roots.jpg",
-    gallery: ["/images/vehicles/mercedes-c-wave.jpg", "/images/vehicles/mercedes-c-roots.jpg"],
+    image_roots: mercedesRoots.url,
+    gallery: ["/images/vehicles/mercedes-c-wave.jpg", mercedesRoots.url],
   },
   {
     id: "v3",
